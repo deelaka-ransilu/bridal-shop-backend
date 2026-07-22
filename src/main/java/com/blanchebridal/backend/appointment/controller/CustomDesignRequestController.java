@@ -42,6 +42,15 @@ public class CustomDesignRequestController {
         ));
     }
 
+    @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN')")
+    public ResponseEntity<Map<String, Object>> getAllCustomOrders() {
+        return ResponseEntity.ok(Map.of(
+                "success", true,
+                "data", appointmentService.getAllCustomOrders()
+        ));
+    }
+
     private UUID extractUserId(String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             throw new UnauthorizedException("Missing or invalid Authorization header");
