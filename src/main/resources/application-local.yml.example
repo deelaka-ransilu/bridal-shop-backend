@@ -1,0 +1,49 @@
+# ============================================================================
+# TEMPLATE FILE — this file IS committed to Git and ships with the repo.
+#
+# To use it:
+#   1. Copy this file and rename the copy to:  application-local.yml
+#      (same folder: src/main/resources/)
+#   2. Fill in your own real values below.
+#   3. application-local.yml itself is listed in .gitignore, so your real
+#      secrets never get committed — only this .example file is tracked.
+#
+# See the Software Installation Guide, Section 4 ("Third-Party API Keys and
+# Service Accounts") for exactly where each value below comes from.
+# ============================================================================
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/blanche_bridal
+    username: REMOVED
+    password: REMOVED
+  mail:
+    username: REMOVED
+    password: REMOVED          # Section 4.5 — Gmail App Password
+
+jwt:
+  secret: <a-long-random-string-256-bit-or-more>  # generate your own, do not reuse this placeholder
+
+google:
+  client-id: <oauth-client-id>                    # Section 4.3
+  calendar-id: <calendar-id>                      # Section 4.4
+  service-account-key: <base64-encoded-service-account-json>   # Section 4.4
+  calendar:
+    enabled: true
+
+cloudinary:
+  cloud-name: <cloud-name>                        # Section 4.1
+  api-key: <api-key>                              # Section 4.1
+  api-secret: <api-secret>                        # Section 4.1
+  folder: blanche-bridal
+
+payhere:
+  merchant-id: <merchant-id>                      # Section 4.2
+  secret: <merchant-secret>                       # Section 4.2
+  sandbox: true
+  return-url: http://localhost:3000/checkout/success
+  cancel-url: http://localhost:3000/checkout/cancel
+  notify-url: http://localhost:8080/api/payments/notify   # see Section 7.1 for local webhook testing
+
+app:
+  frontend-url: http://localhost:3000
