@@ -1,49 +1,48 @@
 # ============================================================================
-# TEMPLATE FILE — this file IS committed to Git and ships with the repo.
+# TEMPLATE FILE - this file IS committed to Git and ships with the repo.
 #
 # To use it:
 #   1. Copy this file and rename the copy to:  application-local.yml
 #      (same folder: src/main/resources/)
-#   2. Fill in your own real values below.
-#   3. application-local.yml itself is listed in .gitignore, so your real
-#      secrets never get committed — only this .example file is tracked.
+#   2. Fill in your own values below.
+#   3. application-local.yml is listed in .gitignore, so your real secrets
+#      never get committed. Only this .example file is tracked.
 #
-# See the Software Installation Guide, Section 4 ("Third-Party API Keys and
-# Service Accounts") for exactly where each value below comes from.
+# See README.md for where each value comes from.
 # ============================================================================
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/blanche_bridal
-    username: REMOVED
-    password: REMOVED
+    url: jdbc:postgresql://localhost:5432/bridal_shop
+    username: postgres
+    password: your-postgres-password
   mail:
-    username: REMOVED
-    password: REMOVED          # Section 4.5 — Gmail App Password
+    username: your-gmail-address@gmail.com
+    password: your-16-char-gmail-app-password   # Gmail App Password, needs 2-Step Verification
 
 jwt:
-  secret: <a-long-random-string-256-bit-or-more>  # generate your own, do not reuse this placeholder
+  secret: <a-long-random-string-256-bit-or-more>   # generate your own
 
 google:
-  client-id: <oauth-client-id>                    # Section 4.3
-  calendar-id: <calendar-id>                      # Section 4.4
-  service-account-key: <base64-encoded-service-account-json>   # Section 4.4
+  client-id: <oauth-client-id>
+  calendar-id: <calendar-id>
+  service-account-key: <base64-encoded-service-account-json>
   calendar:
-    enabled: true
+    enabled: false    # set to true only if you have a Google service account and calendar
 
 cloudinary:
-  cloud-name: <cloud-name>                        # Section 4.1
-  api-key: <api-key>                              # Section 4.1
-  api-secret: <api-secret>                        # Section 4.1
-  folder: blanche-bridal
+  cloud-name: <cloud-name>
+  api-key: <api-key>
+  api-secret: <api-secret>
+  folder: bridal-shop
 
 payhere:
-  merchant-id: <merchant-id>                      # Section 4.2
-  secret: <merchant-secret>                       # Section 4.2
+  merchant-id: <merchant-id>      # PayHere sandbox account
+  secret: <merchant-secret>
   sandbox: true
   return-url: http://localhost:3000/checkout/success
   cancel-url: http://localhost:3000/checkout/cancel
-  notify-url: http://localhost:8080/api/payments/notify   # see Section 7.1 for local webhook testing
+  notify-url: http://localhost:8080/api/payments/notify
 
 app:
   frontend-url: http://localhost:3000
