@@ -45,7 +45,7 @@ Edit `src/main/resources/application-local.yml`. This file is git-ignored; never
 | Setting | What to put |
 |---|---|
 | `spring.datasource.*` | `jdbc:postgresql://localhost:5432/bridal_shop` plus your Postgres user and password |
-| `jwt.secret` | A random string of 48+ characters. Git Bash / Linux / macOS: `openssl rand -base64 48`. PowerShell 7: `[Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(48))` |
+| `jwt.secret` | A random string of 48+ characters. Git Bash / Linux / macOS: `openssl rand -base64 48`. PowerShell: `$b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)` |
 | `cloudinary.*` | Cloud name, API key and secret from your Cloudinary dashboard |
 | `app.frontend-url` | `http://localhost:3000` (must match the frontend exactly, or the browser blocks requests) |
 | `spring.mail.*`, `google.client-id`, `payhere.*` | Real values only if you want those features. Placeholders are fine to start the app. |
