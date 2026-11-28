@@ -1,4 +1,6 @@
-# Blanche Bridal — Backend
+# Bridal Shop Management System — Backend
+
+> **New here?** Start with [docs/QUICKSTART.md](docs/QUICKSTART.md) for a step-by-step local setup.
 
 The Spring Boot 3 enterprise REST API powering **Blanche Bridal**, a Smart Bridal Assistance and Boutique Management System engineered for a premier bridal boutique in Sri Lanka. It orchestrates authentication and role-based access control (Admin, Employee, Customer), ready-to-wear e-commerce orders, bespoke gown custom design with a 7-stage production tracking pipeline, bridal gown rentals with two-stage split payments, appointment scheduling synchronized with Google Calendar, multi-gateway payments (PayHere, Bank Transfer, Cash), automated iText 7 PDF receipt generation, refund processing, and financial reporting.
 
@@ -181,7 +183,7 @@ Before running the application, ensure you have credentials for the following se
 1. Ensure your PostgreSQL server is active.
 2. Create an empty database for the boutique:
    ```sql
-   CREATE DATABASE blanche_bridal;
+   CREATE DATABASE bridal_shop;
    ```
 3. **No manual DDL execution is needed.** Flyway executes all versioned migrations sequentially upon application startup:
    - `V1` — Initial users and roles (`ADMIN`, `EMPLOYEE`, `CUSTOMER`)
@@ -247,8 +249,8 @@ Populate your configuration values in `src/main/resources/application-local.yml`
 ```yaml
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/blanche_bridal
-    username: REMOVED
+    url: jdbc:postgresql://localhost:5432/bridal_shop
+    username: postgres
     password: your-postgres-password
   mail:
     username: your-boutique-email@gmail.com
@@ -359,7 +361,7 @@ The database initializes without seeded user credentials to ensure production se
    curl -X POST http://localhost:8080/api/auth/register \
      -H "Content-Type: application/json" \
      -d '{
-       "email": "admin@blanchebridal.lk",
+       "email": "admin@example.com",
        "password": "YourStrongPassword123!",
        "firstName": "Super",
        "lastName": "Admin",
@@ -368,7 +370,7 @@ The database initializes without seeded user credentials to ensure production se
    ```
 3. Open your PostgreSQL terminal / pgAdmin and elevate the user to `ADMIN`:
    ```sql
-   UPDATE users SET role = 'ADMIN', email_verified = true WHERE email = 'admin@blanchebridal.lk';
+   UPDATE users SET role = 'ADMIN', status = 'ACTIVE' WHERE email = 'admin@example.com';
    ```
 4. You can now log into the frontend with full administrative privileges at `/login`. Once logged in as an Admin, you can provision additional Admin and Employee accounts directly from the Admin Portal (`/admin/users`).
 
@@ -559,7 +561,7 @@ java -jar target/backend-0.0.1-SNAPSHOT.jar
 
 - **`FlywayException: Validate failed: Migrations have failed validation`**
   - **Cause:** An already-executed migration SQL file was modified in `src/main/resources/db/migration/`.
-  - **Resolution:** Never edit applied Flyway migrations. Revert changes, or if working in a clean local development environment, drop and recreate the `blanche_bridal` database.
+  - **Resolution:** Never edit applied Flyway migrations. Revert changes, or if working in a clean local development environment, drop and recreate the `bridal_shop` database.
 
 - **Google Calendar events not appearing:**
   - Verify `google.calendar.enabled: true` in `application-local.yml`.
